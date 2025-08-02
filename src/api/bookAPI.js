@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const BOOK_MANAGEMENT_API =
-  "https://6884c141745306380a39457a.mockapi.io/api/v1";
+  "https://6884c140745306380a39455e.mockapi.io/api/v1";
 
 export const findBooks = async () => {
   let result = null;

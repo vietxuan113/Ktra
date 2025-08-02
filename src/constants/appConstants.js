@@ -1,1 +1,1 @@
-export const EXAMPLE_CONSTANT = "https://6884c141745306380a39457a.mockapi.io/api/v1";
+export const EXAMPLE_CONSTANT = "https://6884c140745306380a39455e.mockapi.io/api/v1";

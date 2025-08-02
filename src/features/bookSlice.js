@@ -8,8 +8,15 @@ import {
 } from "../api/bookAPI";
 
 const initialState = {
-  values: null,
-  value: null,
+  values: [], // Danh sách sách
+  value: {
+    fullname: "",
+    email: "",
+    position: "",
+    department: "",
+    startdate: "",
+
+  }, // Một sách chi tiết
   loading: false,
   error: null,
   success: false,
@@ -56,7 +63,7 @@ export const bookSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      //Update states of get books action
+      // Get all books
       .addCase(getBooks.pending, (state) => {
         state.success = false;
         state.loading = true;
@@ -74,7 +81,7 @@ export const bookSlice = createSlice({
         state.error = false;
       })
 
-      //Update states of get book action
+      // Get book detail
       .addCase(getBook.pending, (state) => {
         state.success = false;
         state.loading = true;
@@ -92,7 +99,7 @@ export const bookSlice = createSlice({
         state.error = false;
       })
 
-      //Update states of add book action
+      // Add book
       .addCase(addBook.pending, (state) => {
         state.success = false;
         state.loading = true;
@@ -110,7 +117,7 @@ export const bookSlice = createSlice({
         state.error = false;
       })
 
-      //Update states of edit book action
+      // Edit book
       .addCase(editBook.pending, (state) => {
         state.success = false;
         state.loading = true;
@@ -128,7 +135,7 @@ export const bookSlice = createSlice({
         state.error = false;
       })
 
-      //Update states of remove book action
+      // Remove book
       .addCase(removeBook.pending, (state) => {
         state.success = false;
         state.loading = true;
@@ -159,7 +166,6 @@ export const selectBookAdded = (state) => state.book.value;
 export const selectBookEdited = (state) => state.book.value;
 export const selectBookRemoved = (state) => state.book.value;
 
-//Enhancement feature of book slice
 export const setLoadingTrueIfCalled = (isCalled) => (dispatch, getState) => {
   const currentValue = selectLoading(getState());
   if (currentValue === isCalled) {
